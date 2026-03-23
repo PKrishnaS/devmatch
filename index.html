@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevMatch | GitHub Developer Analyzer</title>
+
+```
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    body {
+        background: #0a0f1e;
+        font-family: 'Inter', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 800px;
+        background: #12192d;
+        padding: 30px;
+        border-radius: 20px;
+        color: white;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    form {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+    }
+
+    button {
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: none;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+    }
+
+    .result {
+        margin-top: 20px;
+        padding: 20px;
+        background: #1a2338;
+        border-radius: 15px;
+    }
+
+    .chip {
+        display: inline-block;
+        padding: 5px 10px;
+        margin: 5px;
+        border-radius: 20px;
+        background: #2b3a5a;
+    }
+
+    .matched {
+        background: #2563eb;
+    }
+
+    .error {
+        color: red;
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<h1><i class="fab fa-github"></i> DevMatch</h1>
+<p style="text-align:center;">GitHub skill analyzer for AI/ML roles</p>
+
+<form method="POST">
+    <input type="text" name="username" placeholder="Enter GitHub username" value="{{ username }}" required>
+    <button type="submit">Analyze</button>
+</form>
+
+{% if error %}
+    <div class="error">
+        {{ error }}
+    </div>
+{% endif %}
+
+{% if score is not none %}
+<div class="result">
+
+    <h2>Match Score: {{ score }}%</h2>
+    <p>Repositories analyzed: {{ repo_count }}</p>
+
+    <h3>Matched Skills</h3>
+    {% for skill in matched %}
+        <span class="chip matched">{{ skill }}</span>
+    {% endfor %}
+
+    <h3>Detected Skills</h3>
+    {% for s in skills %}
+        <span class="chip">{{ s }}</span>
+    {% endfor %}
+
+    <p style="margin-top:15px; font-size: 0.8rem;">
+        Score based on weighted skill matching
+    </p>
+
+</div>
+{% endif %}
+```
+
+</div>
+
+</body>
+</html>
